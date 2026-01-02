@@ -1,0 +1,15 @@
+[workspace]
+
+[package]
+name = "mem-writer"
+version = "0.1.0"
+edition = "2021"
+description = "Writes a known high-entropy pattern across all available memory for VM isolation testing"
+
+[dependencies]
+libc = "0.2"
+nix = { version = "0.29", features = ["fs"] }
+
+[profile.release]
+opt-level = 3
+lto = true

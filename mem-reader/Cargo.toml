@@ -1,0 +1,15 @@
+[workspace]
+
+[package]
+name = "mem-reader"
+version = "0.1.0"
+edition = "2021"
+description = "Scans memory for known pattern to detect VM memory isolation leakage"
+
+[dependencies]
+libc = "0.2"
+nix = { version = "0.29", features = ["fs"] }
+
+[profile.release]
+opt-level = 3
+lto = true
